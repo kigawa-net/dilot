@@ -18,6 +18,8 @@ jobs:
       - run: ./gradlew linkReleaseExecutableLinuxX64
 
   build-macos:
+    # macOS runners only exist on GitHub; Forgejo's runner would queue forever.
+    if: github.server_url == 'https://github.com'
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +31,7 @@ jobs:
       - run: ./gradlew linkReleaseExecutableMacosArm64
 
   build-windows:
+    if: github.server_url == 'https://github.com'
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4

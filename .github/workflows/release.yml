@@ -26,7 +26,8 @@ jobs:
           if-no-files-found: error
 
   build-macos:
-    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/v')
+    # macOS and Windows runners only exist on GitHub.
+    if: github.server_url == 'https://github.com' && github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/v')
     runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
@@ -43,7 +44,8 @@ jobs:
           if-no-files-found: error
 
   build-windows:
-    if: github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/v')
+    # macOS and Windows runners only exist on GitHub.
+    if: github.server_url == 'https://github.com' && github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'release/v')
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
